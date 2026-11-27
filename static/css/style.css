@@ -1,0 +1,181 @@
+/* ============================================================
+   HarborFlow – Maritime Berth Optimizer  ·  v2 Stylesheet
+   ============================================================ */
+
+:root {
+  --bg:          #0b1120;
+  --bg2:         #111b30;
+  --surface:     rgba(255,255,255,0.04);
+  --glass:       rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.10);
+  --text:        #e2e8f0;
+  --text-dim:    #94a3b8;
+  --accent:      #00d4aa;
+  --accent2:     #38bdf8;
+  --coral:       #ff6b6b;
+  --gold:        #fbbf24;
+  --purple:      #a78bfa;
+  --radius:      14px;
+  --font:        'Inter', system-ui, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;font-family:var(--font)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ── navbar ──────────────────────────────────────────────── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;background:rgba(11,17,32,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-border)}
+.nav-brand{font-size:1.3rem;font-weight:700;letter-spacing:.5px}
+.nav-brand span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:var(--text-dim);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* ── hero ────────────────────────────────────────────────── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(0,212,170,0.12),transparent),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(56,189,248,0.08),transparent),linear-gradient(180deg,#0b1120 0%,#111b30 100%);z-index:0}
+.hero-content{position:relative;z-index:1;max-width:720px;padding:2rem}
+.hero-tag{display:inline-block;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:1rem;background:rgba(0,212,170,0.1);padding:.35rem .9rem;border-radius:20px}
+.hero h1{font-size:3rem;font-weight:800;line-height:1.15;margin-bottom:1.2rem}
+.hero h1 .accent{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.1rem;color:var(--text-dim);margin-bottom:2rem;line-height:1.7}
+.hero-hint{font-size:.85rem;color:var(--text-dim);margin-top:.8rem}
+
+.btn-hero{font-size:1.1rem;font-weight:700;padding:.85rem 2.5rem;border:none;border-radius:50px;background:linear-gradient(135deg,var(--accent),#00b894);color:#0b1120;box-shadow:0 0 30px rgba(0,212,170,0.35);transition:transform .2s,box-shadow .2s}
+.btn-hero:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 40px rgba(0,212,170,0.5)}
+.btn-hero:disabled{opacity:.45;cursor:not-allowed}
+.btn-hero .btn-icon{margin-right:.4rem}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(0,212,170,0.5)}70%{box-shadow:0 0 0 14px rgba(0,212,170,0)}100%{box-shadow:0 0 0 0 rgba(0,212,170,0)}}
+.btn-hero.pulse{animation:pulse-ring 2s infinite}
+
+.wave-divider{position:absolute;bottom:0;left:0;right:0;line-height:0}
+.wave-divider svg{width:100%;height:80px}
+
+/* ── sections ────────────────────────────────────────────── */
+.section{padding:4rem 2rem}
+.dark-section{background:var(--bg2)}
+.section-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.section-title{font-size:1.6rem;font-weight:700}
+.section-title.light{color:#fff}
+
+/* ── how it works ────────────────────────────────────────── */
+.how-section{padding:4rem 2rem;text-align:center}
+.steps-row{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+.step-card{flex:1;min-width:220px;max-width:300px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem 1.5rem;transition:transform .25s}
+.step-card:hover{transform:translateY(-6px)}
+.step-num{width:48px;height:48px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b1120}
+.step-card h3{margin-bottom:.5rem;font-size:1.1rem}
+.step-card p{font-size:.9rem;color:var(--text-dim)}
+
+/* ── simulation wrapper ──────────────────────────────────── */
+.sim-wrapper{display:grid;grid-template-columns:1fr 320px;gap:1rem;margin-top:1rem}
+@media(max-width:1000px){.sim-wrapper{grid-template-columns:1fr}}
+.sim-main{position:relative}
+
+/* 3-D viewport */
+.viewport-3d{position:relative;width:100%;height:560px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--glass-border);background:#070d1a}
+.viewport-3d canvas{display:block}
+.viewport-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--text-dim);font-size:.9rem;background:rgba(7,13,26,0.92);z-index:5;transition:opacity .4s}
+.viewport-loading.fade-out{opacity:0;pointer-events:none}
+.spinner{width:40px;height:40px;border:3px solid var(--glass-border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sim clock overlay */
+.sim-clock-overlay{position:absolute;top:14px;left:14px;z-index:4;padding:.5rem 1rem;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);border-radius:10px;border:1px solid var(--glass-border);pointer-events:none}
+.sim-clock-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-bottom:.15rem}
+.sim-clock{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:1px}
+
+/* ── mode buttons ────────────────────────────────────────── */
+.btn-mode{font-size:.82rem;font-weight:700;padding:.5rem 1.1rem;border:2px solid var(--glass-border);border-radius:10px;background:var(--glass);color:var(--text);transition:all .2s}
+.btn-mode:disabled{opacity:.35;cursor:not-allowed}
+.btn-before:hover:not(:disabled){border-color:var(--coral);color:var(--coral);background:rgba(255,107,107,0.08)}
+.btn-after:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:rgba(0,212,170,0.08)}
+.btn-before:not(:disabled){border-color:var(--coral);color:var(--coral)}
+.btn-after:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.control-sep{width:1px;height:24px;background:var(--glass-border);margin:0 .3rem}
+
+.viz-controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.btn-sm{font-size:.8rem;font-weight:600;padding:.4rem .9rem;border:1px solid var(--glass-border);border-radius:8px;background:var(--glass);color:var(--text);transition:background .2s}
+.btn-sm:hover:not(:disabled){background:rgba(0,212,170,0.15)}
+.btn-sm:disabled{opacity:.4;cursor:not-allowed}
+.speed-label{font-size:.8rem;color:var(--text-dim);display:flex;align-items:center;gap:.4rem}
+.speed-label input[type=range]{width:80px;accent-color:var(--accent)}
+
+/* ── event log ───────────────────────────────────────────── */
+.sim-sidebar{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1rem;display:flex;flex-direction:column}
+.event-log{flex:1;overflow-y:auto;max-height:490px;display:flex;flex-direction:column;gap:.35rem;padding-right:.3rem}
+.log-entry{font-size:.78rem;padding:.45rem .7rem;border-radius:8px;background:rgba(255,255,255,0.025);border-left:3px solid var(--glass-border);line-height:1.5;animation:logSlide .3s ease-out}
+@keyframes logSlide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.log-time{color:var(--text-dim);font-weight:600;font-variant-numeric:tabular-nums}
+.log-arrive{border-left-color:var(--accent2)}
+.log-anchor{border-left-color:var(--gold)}
+.log-dock{border-left-color:var(--accent)}
+.log-loading{border-left-color:var(--purple)}
+.log-loaded{border-left-color:var(--accent)}
+.log-depart{border-left-color:var(--accent2)}
+.log-sim-start{border-left-color:var(--gold);background:rgba(251,191,36,0.06);font-weight:600}
+.log-sim-done{border-left-color:var(--accent);background:rgba(0,212,170,0.06);font-weight:600}
+.log-info{border-left-color:var(--text-dim);color:var(--text-dim)}
+
+/* ── metric cards ────────────────────────────────────────── */
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.metric-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.8rem 1.5rem;text-align:center;transition:transform .25s,border-color .25s}
+.metric-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.metric-icon{font-size:2rem;margin-bottom:.6rem}
+.metric-value{font-size:2rem;font-weight:800;color:#fff;margin-bottom:.3rem}
+.metric-label{font-size:.85rem;color:var(--text-dim);margin-bottom:.6rem}
+.metric-badge{display:inline-block;font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:20px}
+.metric-badge.positive{background:rgba(0,212,170,0.15);color:var(--accent)}
+
+/* ── dashboard grid ──────────────────────────────────────── */
+.dash-grid{display:grid;grid-template-columns:320px 1fr;gap:1.5rem;margin-top:1.5rem}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.5rem;overflow:hidden}
+.panel-title{font-size:1rem;font-weight:600;margin-bottom:1rem}
+.placeholder{color:var(--text-dim);font-size:.9rem;text-align:center;padding:2rem 0}
+
+/* ship list */
+.ship-list{max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+.ship-card{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid transparent;transition:border-color .2s, background .2s;cursor:default}
+.ship-card:hover{border-color:var(--accent);background:rgba(0,212,170,0.05)}
+.ship-card .sc-icon{font-size:1.4rem}
+.ship-card .sc-info{flex:1}
+.ship-card .sc-name{font-weight:600;font-size:.88rem}
+.ship-card .sc-meta{font-size:.75rem;color:var(--text-dim)}
+.ship-card .sc-status{font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;text-transform:uppercase;white-space:nowrap}
+.status-docked{background:rgba(0,212,170,0.15);color:var(--accent)}
+.status-waiting{background:rgba(251,191,36,0.15);color:var(--gold)}
+
+/* gantt */
+.gantt-container{overflow-x:auto;min-height:280px}
+.gantt-table{width:100%;border-collapse:collapse}
+.gantt-table th,.gantt-table td{padding:.5rem .3rem;font-size:.78rem;white-space:nowrap}
+.gantt-table th{color:var(--text-dim);font-weight:500;text-align:left;border-bottom:1px solid var(--glass-border)}
+.gantt-row{position:relative;height:36px}
+.gantt-bar{position:absolute;top:4px;height:28px;border-radius:6px;display:flex;align-items:center;padding:0 .5rem;font-size:.7rem;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.gantt-bar:hover{opacity:.85}
+.gantt-bar.type-container{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}
+.gantt-bar.type-bulk{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.gantt-bar.type-tanker{background:linear-gradient(135deg,#fb923c,#ea580c)}
+.gantt-bar.type-general{background:linear-gradient(135deg,#4ade80,#16a34a)}
+.gantt-time-axis{display:flex;border-top:1px solid var(--glass-border);margin-top:.3rem}
+.gantt-tick{flex:1;text-align:center;font-size:.7rem;color:var(--text-dim);padding-top:.3rem}
+
+/* ── comparison charts ───────────────────────────────────── */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+@media(max-width:800px){.chart-grid{grid-template-columns:1fr}}
+.chart-panel{min-height:300px}
+.chart-panel canvas{max-height:280px}
+
+/* ── footer ──────────────────────────────────────────────── */
+.footer{text-align:center;padding:2rem;border-top:1px solid var(--glass-border);color:var(--text-dim);font-size:.85rem}
+
+/* ── utils ───────────────────────────────────────────────── */
+.hidden{display:none!important}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.fade-in.visible{opacity:1;transform:translateY(0)}

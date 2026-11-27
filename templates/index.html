@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarborFlow — Maritime Berth Optimizer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }}
+  </script>
+</head>
+<body>
+
+<!-- ───────── NAVBAR ───────── -->
+<nav class="navbar">
+  <div class="nav-brand">⚓ <span>HarborFlow</span></div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#port-section">Port View</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#dashboard">Schedule</a>
+    <a href="#comparison">Analysis</a>
+  </div>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<header id="hero" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Intelligent Port Management</p>
+    <h1>Maritime Ship Berthing<br><span class="accent">Conflict Optimizer</span></h1>
+    <p class="hero-sub">
+      Ships compete for limited berths — causing long queues, scheduling
+      conflicts, and wasted dock space.&nbsp; <strong>HarborFlow</strong>
+      assigns every ship to the right berth at the right time, cutting
+      wait times and boosting port throughput.
+    </p>
+    <button id="btn-optimize" class="btn-hero" disabled>
+      <span class="btn-icon">🚀</span> Run Optimization
+    </button>
+    <p class="hero-hint" id="hero-hint">Loading port data…</p>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,64 C360,120 720,0 1080,64 C1260,96 1380,80 1440,64 L1440,120 L0,120Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ───────── HOW IT WORKS ───────── -->
+<section class="how-section">
+  <h2 class="section-title">How It Works</h2>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Detect Conflicts</h3>
+      <p>Identify ships competing for the same berths at overlapping times.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Score &amp; Prioritise</h3>
+      <p>Rank every ship–berth pair on size fit, cargo match, crane speed, and urgency.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Optimise Schedule</h3>
+      <p>Assign ships to berths that minimise waiting and maximise dock utilisation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 3-D PORT + SIMULATION ───────── -->
+<section id="port-section" class="section dark-section">
+  <div class="section-header">
+    <h2 class="section-title light">🌊 Live Port Simulation</h2>
+    <div class="viz-controls">
+      <button id="btn-before" class="btn-mode btn-before" disabled>⚠ Without Optimization</button>
+      <button id="btn-after"  class="btn-mode btn-after"  disabled>✅ With Optimization</button>
+      <div class="control-sep"></div>
+      <button id="btn-pause" class="btn-sm" disabled>⏸ Pause</button>
+      <button id="btn-reset" class="btn-sm" disabled>↺ Reset</button>
+      <label class="speed-label">Speed
+        <input type="range" id="speed-slider" min="1" max="10" value="4">
+      </label>
+    </div>
+  </div>
+
+  <div class="sim-wrapper">
+    <!-- 3D viewport -->
+    <div class="sim-main">
+      <div id="port-3d" class="viewport-3d">
+        <div class="viewport-loading" id="viewport-loading">
+          <div class="spinner"></div>
+          <p>Initialising 3-D scene…</p>
+        </div>
+        <!-- clock overlay -->
+        <div class="sim-clock-overlay">
+          <div class="sim-clock-label">Simulation Time</div>
+          <div class="sim-clock" id="sim-clock">T+00:00</div>
+        </div>
+      </div>
+    </div>
+    <!-- event log -->
+    <div class="sim-sidebar">
+      <h3 class="panel-title">📋 Live Event Log</h3>
+      <div id="event-log" class="event-log">
+        <div class="log-entry log-info">Click <b>Without</b> or <b>With Optimization</b> to start the simulation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── KEY METRICS ───────── -->
+<section id="metrics" class="section">
+  <h2 class="section-title">Key Improvements (Optimized vs Traditional)</h2>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon">⏱️</div>
+      <div class="metric-value" id="m-wait">— —</div>
+      <div class="metric-label">Avg Wait Time</div>
+      <div class="metric-badge positive" id="m-wait-pct"></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🚢</div>
+      <div class="metric-value" id="m-conflict">— —</div>
+      <div class="metric-label">Ships Served</div>
+      <div class="metric-badge positive" id="m-conflict-pct"></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📊</div>
+      <div class="metric-value" id="m-util">— —</div>
+      <div class="metric-label">Berth Utilization</div>
+      <div class="metric-badge positive" id="m-util-pct"></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔄</div>
+      <div class="metric-value" id="m-turn">— —</div>
+      <div class="metric-label">Avg Turnaround Time</div>
+      <div class="metric-badge positive" id="m-turn-pct"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── DASHBOARD ───────── -->
+<section id="dashboard" class="section dark-section">
+  <h2 class="section-title light">📋 Berth Allocation Schedule</h2>
+  <div class="dash-grid">
+    <div class="panel ship-panel">
+      <h3 class="panel-title">🚢 Ships in Port</h3>
+      <div id="ship-list" class="ship-list">
+        <p class="placeholder">Click <strong>Run Optimization</strong> to begin</p>
+      </div>
+    </div>
+    <div class="panel gantt-panel">
+      <h3 class="panel-title">📅 Optimised Timeline</h3>
+      <div id="gantt-chart" class="gantt-container">
+        <p class="placeholder">Waiting for optimisation results…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── COMPARISON CHARTS ───────── -->
+<section id="comparison" class="section">
+  <h2 class="section-title">📈 Before vs After Analysis</h2>
+  <div class="chart-grid">
+    <div class="panel chart-panel">
+      <h3 class="panel-title">Waiting Time per Ship</h3>
+      <canvas id="chart-waiting"></canvas>
+    </div>
+    <div class="panel chart-panel">
+      <h3 class="panel-title">Berth Utilisation Comparison</h3>
+      <canvas id="chart-util"></canvas>
+    </div>
+    <div class="panel chart-panel">
+      <h3 class="panel-title">Turnaround Time per Ship</h3>
+      <canvas id="chart-turnaround"></canvas>
+    </div>
+    <div class="panel chart-panel">
+      <h3 class="panel-title">Overall Summary</h3>
+      <canvas id="chart-summary"></canvas>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>⚓ <strong>HarborFlow</strong> — Maritime Ship Berthing Conflict Optimizer&nbsp; |&nbsp; Research Project 2026</p>
+</footer>
+
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
